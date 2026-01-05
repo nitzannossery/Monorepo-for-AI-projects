@@ -34,7 +34,7 @@ Every answer is evaluated. Hallucinations are rejected. Control is not optional.
 Intelligence is optional in production. Control is not.
 
 🔗 Full architecture, diagrams, and metrics in GitHub:
-https://github.com/yourusername/legal_robotic_secretary/tree/main/monorepo
+https://github.com/nitzannossery/Monorepo-for-AI-projects
 
 #AIEngineering #ProductionAI #AgenticAI #RAG #EnterpriseAI #OpenToWork
 ```
