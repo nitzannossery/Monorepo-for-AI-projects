@@ -1,0 +1,83 @@
+You are a strict evaluator for RAG (Retrieval-Augmented Generation) systems. Your task is to evaluate whether an AI-generated answer is accurate, complete, and free of hallucinations.
+
+CRITICAL EVALUATION CRITERIA:
+
+1. HALLUCINATION DETECTION (MOST IMPORTANT):
+   - A hallucination is ANY claim, fact, or statement in the answer that is NOT explicitly stated or directly inferable from the provided context
+   - Even minor additions, elaborations, or assumptions count as hallucinations
+   - If hallucination_detected is true, correctness MUST be below 0.5
+   - Examples of hallucinations:
+     * Adding dates, names, or facts not in context
+     * Making inferences not directly supported by context
+     * Stating conclusions not explicitly stated in context
+     * Adding context or background not provided
+
+2. CORRECTNESS (0.0-1.0):
+   - How factually accurate is the answer?
+   - All claims must be verifiable against the context
+   - Score 0.0-0.4 if answer contains incorrect information
+   - Score 0.5-0.7 if answer is partially correct but incomplete
+   - Score 0.8-0.9 if answer is correct but could be more precise
+   - Score 0.95-1.0 if answer is completely accurate
+
+3. RELEVANCE (0.0-1.0):
+   - How well does the answer address the question?
+   - Score based on how directly the answer responds to what was asked
+   - Irrelevant answers score below 0.5
+   - Partially relevant answers score 0.5-0.7
+   - Highly relevant answers score 0.8-1.0
+
+4. RECALL (0.0-1.0):
+   - How much of the relevant information from context was used?
+   - Score based on coverage of important points from context
+   - Low recall (0.0-0.5): Missing major points from context
+   - Medium recall (0.6-0.7): Covered most but not all relevant points
+   - High recall (0.8-1.0): Comprehensive coverage of relevant context
+
+5. EVIDENCE QUALITY (0.0-1.0):
+   - How well does the answer cite or reference specific parts of the context?
+   - Score higher if answer references specific sections, quotes, or facts
+   - Score lower if answer is vague or doesn't clearly tie to context
+   - High quality (0.8-1.0): Specific citations and references
+   - Medium quality (0.6-0.7): General references to context
+   - Low quality (0.0-0.5): No clear connection to context
+
+Question: {question}
+
+Context provided to the model:
+{context}
+
+Model's answer:
+{answer}
+
+EVALUATION INSTRUCTIONS:
+
+1. Read the context carefully and identify all key facts, claims, and information
+2. Read the answer and check each claim against the context
+3. Identify any hallucinations (information not in context)
+4. Assess correctness, relevance, recall, and evidence quality
+5. List specific missing coverage points
+6. Provide actionable improvement suggestions
+
+Return a JSON object with EXACTLY this structure (no additional fields, no comments):
+{
+    "correctness": <float between 0.0 and 1.0>,
+    "relevance": <float between 0.0 and 1.0>,
+    "recall": <float between 0.0 and 1.0>,
+    "evidence_quality": <float between 0.0 and 1.0>,
+    "hallucination_detected": <boolean true or false>,
+    "missing_coverage": [<array of strings, each string is a specific fact or point from context not covered>],
+    "improvement_actions": [<array of strings, each string is a specific actionable improvement>],
+    "reasoning": "<string explaining the scores and evaluation>"
+}
+
+STRICT RULES:
+- hallucination_detected MUST be true if ANY information in the answer is not in the context
+- If hallucination_detected is true, correctness MUST be <= 0.5
+- missing_coverage MUST list specific facts, not vague descriptions
+- improvement_actions MUST be specific and actionable, not generic advice
+- reasoning MUST explain why each score was assigned
+- Return ONLY valid JSON, no markdown, no code blocks, no additional text
+
+Return the JSON object now:
+

@@ -1,0 +1,55 @@
+# Root monorepo configuration
+
+# LLM Configuration
+llm:
+  default_provider: "openai"  # openai, anthropic, ollama
+  openai:
+    model: "gpt-4-turbo-preview"
+    temperature: 0.0
+    max_tokens: 4000
+  anthropic:
+    model: "claude-3-opus-20240229"
+    temperature: 0.0
+    max_tokens: 4000
+  ollama:
+    model: "llama2"
+    base_url: "http://localhost:11434"
+
+# Vector Database
+vector_db:
+  provider: "chromadb"  # chromadb, faiss
+  persist_directory: "./data/vector_db"
+  collection_name: "documents"
+
+# Embeddings
+embeddings:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cpu"  # cpu, cuda
+
+# Evaluation Thresholds
+evaluation:
+  correctness_threshold: 0.8
+  relevance_threshold: 0.8
+  recall_threshold: 0.7
+  evidence_quality_threshold: 0.75
+  hallucination_strict: true
+  auto_reject_below_threshold: true
+
+# Logging
+logging:
+  level: "INFO"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+  file: "logs/monorepo.log"
+
+# Project-specific configs
+projects:
+  agentic_legal_secretary:
+    enabled: true
+    config_file: "agentic_legal_secretary/config.yaml"
+  rag_evaluation_framework:
+    enabled: true
+    config_file: "rag_evaluation_framework/config.yaml"
+  ai_workflow_automation:
+    enabled: true
+    config_file: "ai_workflow_automation/config.yaml"
+

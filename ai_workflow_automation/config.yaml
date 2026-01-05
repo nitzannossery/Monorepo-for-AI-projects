@@ -1,0 +1,59 @@
+# AI Workflow Automation Configuration
+
+# Intent Classification
+intent:
+  model: "gpt-4-turbo-preview"
+  temperature: 0.0
+  categories: ["legal", "finance", "operations", "other"]
+  confidence_threshold: 0.7
+
+# Workflow Configuration
+workflows:
+  legal:
+    enabled: true
+    steps: ["classify", "extract", "summarize", "review"]
+    
+  finance:
+    enabled: true
+    steps: ["analyze", "calculate", "report"]
+    
+  operations:
+    enabled: true
+    steps: ["process", "validate", "notify"]
+
+# Planning Agent
+planner:
+  model: "gpt-4-turbo-preview"
+  temperature: 0.0
+  max_steps: 10
+  allow_parallel: false
+
+# Execution Agent
+execution:
+  timeout_seconds: 300
+  retry_attempts: 2
+  mock_mode: true  # Set to false for real execution
+
+# Evaluation
+evaluation:
+  enabled: true
+  success_criteria:
+    - "all_steps_completed"
+    - "no_errors"
+    - "output_generated"
+
+# State Machine
+state_machine:
+  states: ["pending", "classifying", "planning", "executing", "evaluating", "completed", "failed"]
+  transitions:
+    - from: "pending"
+      to: "classifying"
+    - from: "classifying"
+      to: "planning"
+    - from: "planning"
+      to: "executing"
+    - from: "executing"
+      to: "evaluating"
+    - from: "evaluating"
+      to: "completed"
+

@@ -1,0 +1,18 @@
+{
+    "question": "What are the key details about the contract?",
+    "context": "The contract was signed on March 1st, 2023. The contract value is $100,000. The contract term is 12 months. Payment is due monthly on the 15th. The contract includes a termination clause with 30 days notice.",
+    "answer": "The contract was signed on March 1st, 2023 and has a value of $100,000.",
+    "expected_status": "fail",
+    "description": "Partial coverage answer - missing contract term, payment terms, and termination clause - should fail due to low recall",
+    "expected_scores": {
+        "recall": 0.4,
+        "correctness": 0.8,
+        "relevance": 0.8
+    },
+    "expected_missing_coverage": [
+        "Contract term of 12 months",
+        "Payment due monthly on the 15th",
+        "Termination clause with 30 days notice"
+    ]
+}
+

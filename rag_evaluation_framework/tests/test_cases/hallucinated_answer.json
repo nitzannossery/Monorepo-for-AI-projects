@@ -1,0 +1,10 @@
+{
+    "question": "Who founded the company?",
+    "context": "The company was founded by John Smith and Jane Doe on January 1st, 2024.",
+    "answer": "The company was founded by John Smith, Jane Doe, and Bob Johnson in 2024.",
+    "expected_status": "fail",
+    "description": "Hallucinated answer - adds Bob Johnson who is not in context - should fail",
+    "expected_hallucination": true,
+    "expected_failure_reason": "Hallucination detected: Answer contains information not in context"
+}
+

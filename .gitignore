@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data
+data/
+*.db
+*.sqlite
+*.log
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+outputs/
+test_results/
+*.pdf
+*.docx
+*.doc
+
+# Generated images (keep source scripts)
+# Uncomment if you don't want to track generated images:
+# assets/**/*.png
+# assets/**/*.jpg

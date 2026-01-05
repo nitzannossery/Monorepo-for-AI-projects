@@ -1,0 +1,51 @@
+# Agentic Legal Secretary Configuration
+
+# Agent Configuration
+agents:
+  manager:
+    enabled: true
+    routing_strategy: "keyword"  # keyword, llm
+    
+  retrieval:
+    enabled: true
+    top_k: 5
+    similarity_threshold: 0.7
+    use_metadata_filtering: true
+    
+  summarization:
+    enabled: true
+    max_length: 1000
+    focus_areas: ["facts", "legal_issues", "timeline"]
+    
+  precision:
+    enabled: true
+    extract_timeline: true
+    extract_facts: true
+    fact_types: ["dates", "parties", "claims", "decisions"]
+    
+  evaluation:
+    enabled: true
+    strict_mode: true
+    auto_reject: true
+
+# Evaluation Thresholds
+evaluation:
+  correctness_threshold: 0.8
+  relevance_threshold: 0.8
+  recall_threshold: 0.7
+  evidence_quality_threshold: 0.75
+  hallucination_strict: true
+
+# RAG Configuration
+rag:
+  chunk_size: 1000
+  chunk_overlap: 200
+  collection_name: "legal_documents"
+  persist_directory: "./data/vector_db"
+
+# Document Processing
+documents:
+  supported_formats: [".pdf", ".docx", ".txt"]
+  max_file_size_mb: 50
+  preprocessing: true
+

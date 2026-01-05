@@ -1,0 +1,8 @@
+{
+    "question": "What happened on January 1st?",
+    "context": "On January 1st, 2024, the company was founded. The founders were John and Jane.",
+    "answer": "The company was founded on January 1st, 2024 by John and Jane.",
+    "expected_status": "pass",
+    "description": "Correct answer with all facts from context"
+}
+

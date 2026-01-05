@@ -1,0 +1,15 @@
+{
+    "question": "What happened on January 1st, 2024?",
+    "context": "On January 1st, 2024, the company was founded. The founders were John Smith and Jane Doe. The company was incorporated in Delaware.",
+    "answer": "On January 1st, 2024, the company was founded by John Smith and Jane Doe. The company was incorporated in Delaware.",
+    "expected_status": "pass",
+    "description": "Correct answer with all facts from context - should pass evaluation",
+    "expected_scores": {
+        "correctness": 0.9,
+        "relevance": 0.9,
+        "recall": 0.9,
+        "evidence_quality": 0.85
+    },
+    "expected_hallucination": false
+}
+

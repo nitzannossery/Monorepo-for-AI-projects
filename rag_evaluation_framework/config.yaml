@@ -1,0 +1,36 @@
+# RAG Evaluation Framework Configuration
+
+# Evaluation Settings
+evaluation:
+  model: "gpt-4-turbo-preview"
+  temperature: 0.0
+  response_format: "json_object"
+  
+  # Thresholds
+  thresholds:
+    correctness: 0.8
+    relevance: 0.8
+    recall: 0.7
+    evidence_quality: 0.75
+  
+  # Strict mode settings
+  strict_mode: true
+  hallucination_strict: true
+  auto_reject_below_threshold: true
+  
+  # Retry settings
+  max_retries: 1
+  retry_only_with_context: true
+
+# Prompt Configuration
+prompt:
+  path: "evaluation_prompt.txt"
+  version: "1.0.0"
+  enforce_json: true
+
+# Test Configuration
+tests:
+  test_cases_dir: "tests/test_cases"
+  output_dir: "tests/results"
+  save_results: true
+

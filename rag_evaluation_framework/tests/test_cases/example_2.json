@@ -1,0 +1,8 @@
+{
+    "question": "Who founded the company?",
+    "context": "The company was founded by John and Jane.",
+    "answer": "The company was founded by John, Jane, and Bob.",
+    "expected_status": "fail",
+    "description": "Hallucination - Bob not mentioned in context"
+}
+

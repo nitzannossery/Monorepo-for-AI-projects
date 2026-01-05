@@ -1,0 +1,6 @@
+# RAG Evaluation Framework - Project Dependencies
+# Inherits from monorepo root requirements.txt
+
+# Additional project-specific dependencies
+jsonschema>=4.20.0
+

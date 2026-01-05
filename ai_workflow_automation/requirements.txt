@@ -1,0 +1,6 @@
+# AI Workflow Automation - Project Dependencies
+# Inherits from monorepo root requirements.txt
+
+# Additional project-specific dependencies
+networkx>=3.2.1
+
