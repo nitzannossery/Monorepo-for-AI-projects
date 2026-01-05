@@ -25,8 +25,11 @@ Most AI systems don't fail because the model is weak — they fail because produ
 
 I built an agentic AI architecture where:
 ✅ Cost efficiency is an architectural constraint
-✅ Evaluation gates prevent hallucinations
+✅ Evaluation gates prevent hallucinations (LLM-as-a-Judge with hard pass/fail)
 ✅ Outputs are audit-ready by design
+
+Evaluation Mode: ON
+Every answer is evaluated. Hallucinations are rejected. Control is not optional.
 
 Intelligence is optional in production. Control is not.
 
