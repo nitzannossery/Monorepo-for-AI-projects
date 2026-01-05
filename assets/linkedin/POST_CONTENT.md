@@ -17,6 +17,8 @@ Intelligence is optional in production. Control is not.
 🔗 Full architecture, diagrams, and metrics in GitHub:
 https://github.com/yourusername/legal_robotic_secretary/tree/main/monorepo
 
+(Note: Update the GitHub link above with your actual repository URL)
+
 #AIEngineering #ProductionAI #AgenticAI #RAG #EnterpriseAI #OpenToWork
 ```
 
@@ -33,7 +35,7 @@ https://github.com/yourusername/legal_robotic_secretary/tree/main/monorepo
 
 1. **Upload Image**: Use `linkedin/metrics_post_image.png`
 2. **Copy Text**: Use the post content above
-3. **Add Link**: Replace `[לינק למונורפו]` with actual GitHub link
+3. **Link**: Already included in post content (update if needed)
 4. **Post**: Best time is Tuesday-Thursday, 8-10 AM or 12-1 PM
 
 ## Hashtags
